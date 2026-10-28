@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drincs-daz-mcp"
+version = "0.1.0"
+description = "Project-owned DAZ MCP extensions"
+requires-python = ">=3.11"
+dependencies = ["fastmcp>=2,<4"]
+
+[project.scripts]
+drincs-daz-mcp = "daz_mcp_ext.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/daz_mcp_ext"]

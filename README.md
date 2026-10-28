@@ -6,7 +6,26 @@ An independent collection of **Model Context Protocol (MCP) extensions and agent
 
 This project **extends and complements** [bluemoonfoundry/daz-mcp-server](https://github.com/bluemoonfoundry/daz-mcp-server). It is **not a fork or replacement** of that server. The upstream project provides the existing MCP integration with DAZ Studio; this repository will add higher-level tools, local automation and specialized agent workflows while keeping upstream code independent.
 
-Integration details and compatibility will be verified during implementation. No additional MCP tools are implemented yet.
+Initial extension tools are implemented. See `docs/VERIFICATION.md` for the exact
+tested scope and outstanding requirements; this is not yet the complete system.
+
+## Local runtime
+
+Install with Python 3.12 using a standard virtual environment and `pip install -e .`.
+Run `.venv/Scripts/drincs-daz-mcp.exe` as a stdio MCP server alongside upstream.
+The bridge uses `DAZ_HOST`, `DAZ_PORT`, `DAZ_TIMEOUT` (client timeout currently
+provided through the Python constructor), and `DAZ_API_TOKEN`, or reads the
+existing token from `~/.daz3d/dazscriptserver_token.txt`. Tokens are never logged.
+
+Available tools: `scene_inventory`, `scene_batch`, `camera_snapshot`,
+`camera_restore`, `spatial_measure`, `spatial_relation`. World bounds use an AABB
+approximation and do not certify exact collision. Batch scope is currently
+static numeric channels grouped into independent compensation units.
+
+Run `python -m unittest discover -s tests -v` for cache checks. The live scripts
+`scripts/test_live_scene.py` and `scripts/test_live_camera.py` refuse production
+scene paths. `scripts/test_mcp_transport.py` tests the actual stdio connection.
+Experimental DUFs stay in the main project's ignored `.daz-mcp-cache/experiments/`.
 
 ## Scope
 
