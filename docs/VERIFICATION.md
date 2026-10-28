@@ -14,6 +14,9 @@ Verified in DAZ Studio on 2026-10-28:
   X translation 123, Y rotation 25 degrees and focal length 85 mm; exact initial
   state readback after restore. Temporary camera removed in cleanup.
 - Cache unit test: content/model invalidation, corrupt cache miss, invalid key rejection.
+- Scene tracking live test: snapshot laboratory state, change XTranslate by seven
+  centimeters, detect the changed node, restore the initial value and verify that
+  no tracked changes remain. Scope excludes materials, morphs and visibility.
 
 Limitations: numeric batches currently support static properties with at most one
 key, not arbitrary animation, hierarchy or explicit dependency DAGs. Camera

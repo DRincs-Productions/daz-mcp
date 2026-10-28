@@ -3,6 +3,7 @@ from fastmcp import FastMCP
 from .scene import SceneService
 from .camera import CameraService
 from .spatial import SpatialService
+from .tracking import TrackingService
 
 mcp = FastMCP('drincs-daz-mcp')
 
@@ -46,3 +47,16 @@ def spatial_relation(first_id: int, second_id: int) -> dict:
     """Broad-phase separation/overlap; does not certify mesh collisions."""
     service = SpatialService()
     return service.relation(service.measure(first_id), service.measure(second_id))
+
+
+@mcp.tool()
+def scene_snapshot() -> dict:
+    """Read transform/hierarchy state for tracking; excludes materials and morphs."""
+    return TrackingService().snapshot()
+
+
+@mcp.tool()
+def scene_changes(before: dict) -> dict:
+    """Compare a snapshot with current live state and return compact changes."""
+    service = TrackingService()
+    return service.compare(before, service.snapshot())
