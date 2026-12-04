@@ -32,3 +32,9 @@ Not implemented or verified: computer vision inference, retargeting/optimization
 multicamera dashboard, viewport capture, surface/contact/collision analysis,
 asset indexing and contextual scene validation. No completion claim applies to
 these requirements.
+
+Spatial calibration attempt: OBJ importer logged successful geometry import,
+but the enclosing script and a subsequent inventory call stopped responding.
+The result was not counted as a passing test. Only the disposable laboratory
+session was force-restarted after verifying its window title; production scenes
+were not open. Avoid retrying this import path without resolving the hang.
